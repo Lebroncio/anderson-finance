@@ -18,12 +18,12 @@ const LoginPage = async () => {
           src="/logo.svg"
           width={173}
           height={39}
-          alt="Finance AI"
+          alt="Anderson Finance"
           className="mb-8"
         />
         <h1 className="mb-3 text-4xl font-bold">Bem-vindo</h1>
         <p className="mb-8 text-muted-foreground">
-          A Finance AI é uma plataforma de gestão financeira que utiliza IA para
+          A Anderson Finance é uma plataforma de gestão financeira que utiliza IA para
           monitorar suas movimentações, e oferecer insights personalizados,
           facilitando o controle do seu orçamento.
         </p>

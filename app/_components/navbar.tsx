@@ -11,7 +11,7 @@ const Navbar = () => {
     <nav className="flex justify-between border-b border-solid px-8 py-4">
       {/* ESQUERDA */}
       <div className="flex items-center gap-10">
-        <Image src="/logo.svg" width={173} height={39} alt="Finance AI" />
+        <Image src="/logo.svg" width={173} height={39} alt="Anderson Finance" />
         <Link
           href="/"
           className={

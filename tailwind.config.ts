@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        mulish: ["Mulish", "sans-serif"],
+      },
       colors: {
         danger: "#F6352E",
         background: "hsl(var(--background))",
