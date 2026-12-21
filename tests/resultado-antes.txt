@@ -1,0 +1,10 @@
+[VULNERÁVEL] 1. Apagar transação de outro usuário sem login: transação da vítima foi apagada
+[VULNERÁVEL] 2. Editar transação de outro usuário: dono agora=user_atacante_608a6f, nome='alterado pelo atacante'
+[VULNERÁVEL] 3. Passar do limite do plano grátis: 11 -> 12 transações no mês
+[VULNERÁVEL] 4. Forjar createdAt (campo extra no payload): createdAt gravado em 2020
+[VULNERÁVEL] 5. Relatório de IA com dados de outro usuário: o prompt enviado à IA tinha a transação da vítima
+[BLOQUEADO] 6. Relatório de IA sem plano premium: recusado
+[BLOQUEADO] 7. Webhook com assinatura falsa: HTTP 500, plano=None
+[VULNERÁVEL] 8. Valor acima do limite do banco: erro do banco (numeric overflow)
+
+Resultado: 6 vulneráveis, 2 bloqueados

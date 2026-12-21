@@ -1,37 +1,35 @@
 "use server";
 
 import { db } from "@/app/_lib/prisma";
+import { canUserAddTransaction } from "@/app/_data/can-user-add-transaction";
 import { auth } from "@clerk/nextjs/server";
-import {
-  TransactionCategory,
-  TransactionPaymentMethod,
-  TransactionType,
-} from "@prisma/client";
-import { upsertTransactionSchema } from "./schema";
 import { revalidatePath } from "next/cache";
+import { upsertTransactionSchema, UpsertTransactionSchema } from "./schema";
 
-interface UpsertTransactionParams {
-  id?: string;
-  name: string;
-  amount: number;
-  type: TransactionType;
-  category: TransactionCategory;
-  paymentMethod: TransactionPaymentMethod;
-  date: Date;
-}
-
-export const upsertTransaction = async (params: UpsertTransactionParams) => {
-  upsertTransactionSchema.parse(params);
+export const upsertTransaction = async (params: UpsertTransactionSchema) => {
   const { userId } = await auth();
   if (!userId) {
     throw new Error("Unauthorized");
   }
-  await db.transaction.upsert({
-    update: { ...params, userId },
-    create: { ...params, userId },
-    where: {
-      id: params?.id ?? "",
-    },
-  });
+  // Usa só os dados validados: campos extras do cliente são recusados.
+  const { id, ...data } = upsertTransactionSchema.parse(params);
+
+  if (id) {
+    // Só atualiza se a transação for do próprio usuário.
+    const { count } = await db.transaction.updateMany({
+      where: { id, userId },
+      data,
+    });
+    if (count === 0) {
+      throw new Error("Transação não encontrada");
+    }
+  } else {
+    // O limite do plano grátis também vale no servidor, não só no botão.
+    if (!(await canUserAddTransaction())) {
+      throw new Error("Limite de transações do plano atingido");
+    }
+    await db.transaction.create({ data: { ...data, userId } });
+  }
   revalidatePath("/transactions");
+  revalidatePath("/");
 };

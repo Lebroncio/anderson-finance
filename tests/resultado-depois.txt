@@ -1,0 +1,10 @@
+[BLOQUEADO] 1. Apagar transação de outro usuário sem login: transação da vítima continua lá
+[BLOQUEADO] 2. Editar transação de outro usuário: transação da vítima intacta
+[BLOQUEADO] 3. Passar do limite do plano grátis: 10 -> 10 transações no mês
+[BLOQUEADO] 4. Forjar createdAt (campo extra no payload): campo extra ignorado/recusado
+[BLOQUEADO] 5. Relatório de IA com dados de outro usuário: só dados do próprio usuário
+[BLOQUEADO] 6. Relatório de IA sem plano premium: recusado
+[BLOQUEADO] 7. Webhook com assinatura falsa: HTTP 400, plano=None
+[BLOQUEADO] 8. Valor acima do limite do banco: recusado na validação, antes do banco
+
+Resultado: 0 vulneráveis, 8 bloqueados

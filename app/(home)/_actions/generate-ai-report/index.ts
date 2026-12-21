@@ -3,6 +3,7 @@
 import { db } from "@/app/_lib/prisma";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import OpenAI from "openai";
+import { getMonthRange } from "@/app/_utils/month-range";
 import { GenerateAiReportSchema, generateAiReportSchema } from "./schema";
 
 const DUMMY_REPORT =
@@ -14,7 +15,7 @@ export const generateAiReport = async ({ month }: GenerateAiReportSchema) => {
   if (!userId) {
     throw new Error("Unauthorized");
   }
-  const user = await clerkClient().users.getUser(userId);
+  const user = await (await clerkClient()).users.getUser(userId);
   const hasPremiumPlan = user.publicMetadata.subscriptionPlan === "premium";
   if (!hasPremiumPlan) {
     throw new Error("You need a premium plan to generate AI reports");
@@ -26,14 +27,14 @@ export const generateAiReport = async ({ month }: GenerateAiReportSchema) => {
   const openAi = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY,
   });
-  // pegar as transações do mês recebido
+  // pegar as transações do mês recebido, SOMENTE do usuário logado
   const transactions = await db.transaction.findMany({
     where: {
-      date: {
-        gte: new Date(`2024-${month}-01`),
-        lt: new Date(`2024-${month}-31`),
-      },
+      userId,
+      date: getMonthRange(month),
     },
+    orderBy: { date: "asc" },
+    take: 300,
   });
   // mandar as transações para o ChatGPT e pedir para ele gerar um relatório com insights
   const content = `Gere um relatório com insights sobre as minhas finanças, com dicas e orientações de como melhorar minha vida financeira. As transações estão divididas por ponto e vírgula. A estrutura de cada uma é {DATA}-{TIPO}-{VALOR}-{CATEGORIA}. São elas:

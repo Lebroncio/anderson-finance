@@ -2,6 +2,7 @@ import { db } from "@/app/_lib/prisma";
 import { TransactionType } from "@prisma/client";
 import { TotalExpensePerCategory, TransactionPercentagePerType } from "./types";
 import { auth } from "@clerk/nextjs/server";
+import { getMonthRange } from "@/app/_utils/month-range";
 
 export const getDashboard = async (month: string) => {
   const { userId } = await auth();
@@ -10,10 +11,7 @@ export const getDashboard = async (month: string) => {
   }
   const where = {
     userId,
-    date: {
-      gte: new Date(`2024-${month}-01`),
-      lt: new Date(`2024-${month}-31`),
-    },
+    date: getMonthRange(month),
   };
   const depositsTotal = Number(
     (

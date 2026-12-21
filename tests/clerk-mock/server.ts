@@ -49,12 +49,12 @@ const toUser = (id: string, stored?: Partial<MockUser>): MockUser => ({
   privateMetadata: stored?.privateMetadata ?? {},
 });
 
-export const auth = () => {
-  const userId = cookies().get("e2e_user")?.value || null;
+export const auth = async () => {
+  const userId = (await cookies()).get("e2e_user")?.value || null;
   return { userId };
 };
 
-export const clerkClient = () => ({
+export const clerkClient = async () => ({
   users: {
     getUser: async (id: string) => toUser(id, readUsers()[id]),
     updateUser: async (
