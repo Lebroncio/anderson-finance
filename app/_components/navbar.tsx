@@ -8,10 +8,17 @@ import { usePathname } from "next/navigation";
 const Navbar = () => {
   const pathname = usePathname();
   return (
-    <nav className="flex justify-between border-b border-solid px-8 py-4">
+    <nav className="flex flex-wrap items-center justify-between gap-y-4 border-b border-solid px-4 py-4 lg:flex-nowrap lg:px-8">
       {/* ESQUERDA */}
-      <div className="flex items-center gap-10">
-        <Image src="/logo.svg" width={173} height={39} alt="Anderson Finance" />
+      <Image
+        src="/logo.svg"
+        width={173}
+        height={39}
+        alt="Anderson Finance"
+        className="h-auto w-[140px] lg:w-[173px]"
+      />
+      {/* LINKS: em celular ficam numa linha própria, abaixo do logo */}
+      <div className="order-last flex w-full items-center justify-between text-sm lg:order-none lg:ml-10 lg:mr-auto lg:w-auto lg:justify-start lg:gap-10 lg:text-base">
         <Link
           href="/"
           className={

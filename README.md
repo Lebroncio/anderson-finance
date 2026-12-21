@@ -4,6 +4,8 @@ Controle financeiro pessoal: você registra receitas, despesas e investimentos e
 
 Fiz o projeto acompanhando o **Finance.ai** do Full Stack Club e depois revisei o código com foco em segurança. A auditoria encontrou 6 falhas no código do curso e corrigi todas. Também atualizei as bibliotecas, que tinham falhas críticas conhecidas. Cada correção tem um teste de ataque que prova o antes e o depois.
 
+🌐 **Teste agora:** https://anderson-finance-lake.vercel.app (crie uma conta com e-mail ou Google; no celular, use "Instalar app" no Chrome)
+
 ![Dashboard](docs/02-dashboard.png)
 
 ## Funcionalidades
@@ -13,6 +15,7 @@ Fiz o projeto acompanhando o **Finance.ai** do Full Stack Club e depois revisei 
 - Dashboard do mês: saldo, totais, gráfico por tipo, gastos por categoria e últimas transações
 - Plano grátis com até 10 transações por mês; plano premium com transações ilimitadas e relatório de IA
 - Assinatura pelo Stripe (modo teste), com webhook que libera o plano
+- Layout adaptado para celular (o do curso era só para computador) e instalável como app
 
 ## Tecnologias
 

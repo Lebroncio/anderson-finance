@@ -11,7 +11,10 @@ interface AcquirePlanButtonProps {
   email?: string;
 }
 
-const AcquirePlanButton = ({ hasPremiumPlan, email }: AcquirePlanButtonProps) => {
+const AcquirePlanButton = ({
+  hasPremiumPlan,
+  email,
+}: AcquirePlanButtonProps) => {
   const handleAcquirePlanClick = async () => {
     const { sessionId } = await createStripeCheckout();
     if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {

@@ -52,7 +52,7 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
           <BotIcon />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-[600px]">
+      <DialogContent className="max-h-[90vh] max-w-[600px] overflow-y-auto">
         {hasPremiumPlan ? (
           <>
             <DialogHeader>

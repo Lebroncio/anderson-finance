@@ -3,10 +3,7 @@
 import { db } from "@/app/_lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
-import {
-  deleteTransactionSchema,
-  DeleteTransactionSchema,
-} from "./schema";
+import { deleteTransactionSchema, DeleteTransactionSchema } from "./schema";
 
 export const deleteTransaction = async (params: DeleteTransactionSchema) => {
   const { userId } = await auth();
