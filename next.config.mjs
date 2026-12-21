@@ -27,6 +27,12 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // O Prisma (engine "client") carrega um .wasm em tempo de execução;
+  // sem isto a Vercel não o empacota junto com as funções do servidor.
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/.prisma/client/**/*"],
+    "/**/*": ["./node_modules/.prisma/client/**/*"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
