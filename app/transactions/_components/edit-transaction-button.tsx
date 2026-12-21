@@ -29,6 +29,8 @@ const EditTransactionButton = ({ transaction }: EditTransactionButtonProps) => {
         defaultValues={{
           ...transaction,
           amount: Number(transaction.amount),
+          // A lista chega serializada em JSON, então a data vem como texto.
+          date: new Date(transaction.date),
         }}
         transactionId={transaction.id}
       />

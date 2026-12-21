@@ -1,5 +1,5 @@
 [VULNERÁVEL] 1. Apagar transação de outro usuário sem login: transação da vítima foi apagada
-[VULNERÁVEL] 2. Editar transação de outro usuário: dono agora=user_atacante_608a6f, nome='alterado pelo atacante'
+[VULNERÁVEL] 2. Editar transação de outro usuário: dono agora=user_atacante_7f28b7, nome='alterado pelo atacante'
 [VULNERÁVEL] 3. Passar do limite do plano grátis: 11 -> 12 transações no mês
 [VULNERÁVEL] 4. Forjar createdAt (campo extra no payload): createdAt gravado em 2020
 [VULNERÁVEL] 5. Relatório de IA com dados de outro usuário: o prompt enviado à IA tinha a transação da vítima

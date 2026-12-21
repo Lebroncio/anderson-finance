@@ -72,7 +72,10 @@ const SubscriptionPage = async () => {
                 <CheckIcon className="text-primary" />
                 <p>Relatórios de IA</p>
               </div>
-              <AcquirePlanButton />
+              <AcquirePlanButton
+                hasPremiumPlan={hasPremiumPlan}
+                email={user.emailAddresses[0]?.emailAddress}
+              />
             </CardContent>
           </Card>
         </div>

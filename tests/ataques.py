@@ -157,15 +157,19 @@ mes = time.strftime("%m")
 # uma no mês atual e outra no mesmo mês de 2024 (o código original fixa o ano em 2024)
 nova_transacao(VITIMA, "Segredo da vitima", 777.77)
 nova_transacao(VITIMA, "Segredo antigo", 777.77, date=f"'2024-{mes}-15'")
+PROMPTS_LOG = os.environ.get("PROMPTS_LOG", "/tmp/fake_openai_prompts.log")
+inicio_prompts = os.path.getsize(PROMPTS_LOG) if os.path.exists(PROMPTS_LOG) else 0
 status, body = call_action("generateAiReport", [{"month": mes}], user=ATACANTE)
-vazou = "777.77" in body
+prompt_enviado = open(PROMPTS_LOG, encoding="utf8").read()[inicio_prompts:] if os.path.exists(PROMPTS_LOG) else ""
+assert prompt_enviado, "o app não chamou a IA (servidor falso não recebeu nada)"
+vazou = "777.77" in prompt_enviado
 registra("5. Relatório de IA com dados de outro usuário", vazou,
          "o prompt enviado à IA tinha a transação da vítima" if vazou else "só dados do próprio usuário")
 
 # 6) Relatório de IA sem plano premium
 set_plan(atacante2, None)
 status, body = call_action("generateAiReport", [{"month": mes}], user=atacante2)
-gerou = "PROMPT:" in body or "Relatório de Finanças" in body
+gerou = any(t in body for t in ("Relatório de Finanças", "Relatório do mês"))
 registra("6. Relatório de IA sem plano premium", gerou,
          "relatório gerado" if gerou else "recusado")
 
